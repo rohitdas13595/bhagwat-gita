@@ -9,8 +9,10 @@ export default function SettingsPage() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const clearProgress = useGitaStore((state) => state.clearProgress);
+  const clearHistory = useGitaStore((state) => state.clearHistory);
   const clearBookmarks = useGitaStore((state) => state.clearBookmarks);
   const progress = useGitaStore((state) => state.progress);
+  const history = useGitaStore((state) => state.history);
   const bookmarks = useGitaStore((state) => state.bookmarks);
 
   useEffect(() => {
@@ -22,6 +24,12 @@ export default function SettingsPage() {
   const handleClearProgress = () => {
     if (confirm("Are you sure you want to clear your reading progress?")) {
       clearProgress();
+    }
+  };
+
+  const handleClearHistory = () => {
+    if (confirm("Are you sure you want to clear your reading history?")) {
+      clearHistory();
     }
   };
 
@@ -110,6 +118,26 @@ export default function SettingsPage() {
                 className="flex items-center gap-2 px-6 py-3 bg-red-500/10 hover:bg-red-500/20 text-red-500 font-bold rounded-lg transition-colors whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Trash2 className="w-4 h-4" /> Clear Progress
+              </button>
+            </div>
+
+            <div className="p-6 border border-zinc-200 dark:border-[#222] bg-white dark:bg-[#121212] rounded-xl flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm dark:shadow-none">
+              <div>
+                <h3 className="text-lg font-bold text-black dark:text-white mb-1">
+                  Clear Reading History
+                </h3>
+                <p className="text-zinc-500 text-sm">
+                  {history.length > 0
+                    ? `${history.length} recently viewed verses saved.`
+                    : "No reading history saved yet."}
+                </p>
+              </div>
+              <button
+                onClick={handleClearHistory}
+                disabled={history.length === 0}
+                className="flex items-center gap-2 px-6 py-3 bg-red-500/10 hover:bg-red-500/20 text-red-500 font-bold rounded-lg transition-colors whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <Trash2 className="w-4 h-4" /> Clear History
               </button>
             </div>
 

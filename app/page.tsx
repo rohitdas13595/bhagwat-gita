@@ -11,24 +11,73 @@ import {
   Quote,
 } from "lucide-react";
 import Link from "next/link";
-import { cn } from "@/utils/cn";
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import chaptersData from "@/data/chapters.json";
+import { useGitaStore } from "@/store/useGitaStore";
+
+function formatRelativeTime(visitedAt: number): string {
+  const seconds = Math.floor((Date.now() - visitedAt) / 1000);
+  if (seconds < 60) return "Just now";
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) {
+    return minutes === 1 ? "1 minute ago" : `${minutes} minutes ago`;
+  }
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) {
+    return hours === 1 ? "1 hour ago" : `${hours} hours ago`;
+  }
+  const days = Math.floor(hours / 24);
+  return days === 1 ? "1 day ago" : `${days} days ago`;
+}
 
 export default function Home() {
+  const [mounted, setMounted] = useState(false);
+  const progress = useGitaStore((state) => state.progress);
+  const history = useGitaStore((state) => state.history);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const continueEntry =
+    progress &&
+    history.find(
+      (entry) =>
+        entry.chapterId === progress.chapterId &&
+        entry.verseId === progress.verseId,
+    );
+
+  const secondaryEntry = history.find(
+    (entry) =>
+      !progress ||
+      entry.chapterId !== progress.chapterId ||
+      entry.verseId !== progress.verseId,
+  );
+
+  const getChapterTitle = (chapterId: number) =>
+    chaptersData.find((c) => c.chapter_number === chapterId)?.name_translation ??
+    `Chapter ${chapterId}`;
   return (
     <div className="flex flex-col gap-8 pb-12 animate-in fade-in duration-700">
       {/* Verse of the Day Card */}
       <section className="relative overflow-hidden rounded-2xl border border-zinc-200 dark:border-[#222] bg-white dark:bg-gradient-to-br dark:from-[#121212] dark:to-[#1a1a1a] p-10 md:p-14 shadow-xl dark:shadow-2xl">
-        <div className="absolute top-0 right-0 w-1/2 h-full opacity-30 md:opacity-50 pointer-events-none">
-          <div className="w-full h-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900/20 via-transparent to-transparent absolute" />
-          {/* We'll use a placeholder for the lotus image as I don't have the exact image */}
-          <Image
-            src={"/flower.png"}
-            height={400}
-            width={600}
-            alt="Bhagwat gita"
-            className="absolute right-0 top-1/2 -translate-y-1/2 text-[200px] text-zinc-800/10 rotate-12 select-none"
-          />
+        <div
+          className="absolute inset-y-0 right-0 w-full sm:w-[62%] pointer-events-none select-none"
+          aria-hidden
+        >
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_50%,rgba(168,127,251,0.22),transparent_65%)] dark:bg-[radial-gradient(ellipse_at_75%_50%,rgba(168,127,251,0.15),transparent_70%)]" />
+          <div className="absolute inset-0 z-10 bg-gradient-to-r from-white from-35% via-white/70 to-transparent dark:from-[#121212] dark:via-[#121212]/75 dark:to-transparent" />
+          <div className="absolute right-0 top-1/2 z-[1] h-[min(85%,22rem)] w-[min(90%,22rem)] -translate-y-1/2 md:h-[26rem] md:w-[26rem]">
+            <Image
+              src="/flower.png"
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 768px) 55vw, 416px"
+              className="object-contain object-right opacity-[0.85] mix-blend-screen [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_72%)] dark:opacity-50"
+            />
+          </div>
         </div>
 
         <div className="relative z-10 max-w-2xl">
@@ -113,41 +162,68 @@ export default function Home() {
               Continue Reading
             </h3>
             <div className="flex flex-col gap-4">
-              {/* Reading Card 1 */}
-              <Link
-                href="/chapters/4/verse/12"
-                className="block p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all group"
-              >
-                <div className="flex justify-between items-start mb-2">
-                  <span className="text-xs font-bold text-[#A87FFB] px-2 py-1 bg-[#A87FFB]/10 rounded uppercase">
-                    Ch 4.12
-                  </span>
-                  <Clock className="w-4 h-4 text-zinc-400 dark:text-zinc-500 group-hover:text-black dark:group-hover:text-zinc-300 transition-colors" />
-                </div>
-                <h4 className="font-semibold text-lg mb-1 text-black dark:text-white">
-                  The Path of Knowledge
-                </h4>
-                <p className="text-sm text-zinc-500">Read 2 days ago</p>
-              </Link>
-
-              {/* Reading Card 2 */}
-              <Link
-                href="/chapters/1/verse/1"
-                className="block p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all group"
-              >
-                <div className="flex justify-between items-start mb-2">
-                  <span className="text-xs font-bold text-[#A87FFB] px-2 py-1 bg-[#A87FFB]/10 rounded uppercase">
-                    Ch 1.1
-                  </span>
-                  <Activity className="w-4 h-4 text-zinc-400 dark:text-zinc-500 group-hover:text-black dark:group-hover:text-zinc-300 transition-colors" />
-                </div>
-                <h4 className="font-semibold text-lg mb-1 text-black dark:text-white">
-                  The Yoga of Dejection
-                </h4>
-                <p className="text-sm text-zinc-500">
-                  Start from the beginning
-                </p>
-              </Link>
+              {!mounted || (!progress && history.length === 0) ? (
+                <Link
+                  href="/chapters/1/verse/1"
+                  className="block p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all group"
+                >
+                  <div className="flex justify-between items-start mb-2">
+                    <span className="text-xs font-bold text-[#A87FFB] px-2 py-1 bg-[#A87FFB]/10 rounded uppercase">
+                      Ch 1.1
+                    </span>
+                    <Activity className="w-4 h-4 text-zinc-400 dark:text-zinc-500 group-hover:text-black dark:group-hover:text-zinc-300 transition-colors" />
+                  </div>
+                  <h4 className="font-semibold text-lg mb-1 text-black dark:text-white">
+                    {getChapterTitle(1)}
+                  </h4>
+                  <p className="text-sm text-zinc-500">
+                    Start from the beginning
+                  </p>
+                </Link>
+              ) : (
+                <>
+                  {progress && (
+                    <Link
+                      href={`/chapters/${progress.chapterId}/verse/${progress.verseId}`}
+                      className="block p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all group"
+                    >
+                      <div className="flex justify-between items-start mb-2">
+                        <span className="text-xs font-bold text-[#A87FFB] px-2 py-1 bg-[#A87FFB]/10 rounded uppercase">
+                          Ch {progress.chapterId}.{progress.verseId}
+                        </span>
+                        <Clock className="w-4 h-4 text-zinc-400 dark:text-zinc-500 group-hover:text-black dark:group-hover:text-zinc-300 transition-colors" />
+                      </div>
+                      <h4 className="font-semibold text-lg mb-1 text-black dark:text-white">
+                        {getChapterTitle(progress.chapterId)}
+                      </h4>
+                      <p className="text-sm text-zinc-500">
+                        {continueEntry
+                          ? formatRelativeTime(continueEntry.visitedAt)
+                          : "Pick up where you left off"}
+                      </p>
+                    </Link>
+                  )}
+                  {secondaryEntry && (
+                    <Link
+                      href={`/chapters/${secondaryEntry.chapterId}/verse/${secondaryEntry.verseId}`}
+                      className="block p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all group"
+                    >
+                      <div className="flex justify-between items-start mb-2">
+                        <span className="text-xs font-bold text-[#A87FFB] px-2 py-1 bg-[#A87FFB]/10 rounded uppercase">
+                          Ch {secondaryEntry.chapterId}.{secondaryEntry.verseId}
+                        </span>
+                        <Activity className="w-4 h-4 text-zinc-400 dark:text-zinc-500 group-hover:text-black dark:group-hover:text-zinc-300 transition-colors" />
+                      </div>
+                      <h4 className="font-semibold text-lg mb-1 text-black dark:text-white">
+                        {getChapterTitle(secondaryEntry.chapterId)}
+                      </h4>
+                      <p className="text-sm text-zinc-500">
+                        {formatRelativeTime(secondaryEntry.visitedAt)}
+                      </p>
+                    </Link>
+                  )}
+                </>
+              )}
             </div>
           </div>
 

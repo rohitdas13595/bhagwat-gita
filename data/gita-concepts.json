@@ -1,0 +1,82 @@
+{
+  "concepts": [
+    {
+      "id": "bhagavad_gita",
+      "label": "Bhagavad Gita",
+      "chapters": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+      "relatedConcepts": ["krishna", "arjuna", "karma_yoga", "dhyana_yoga", "bhakti"]
+    },
+    {
+      "id": "krishna",
+      "label": "Krishna — Supreme Personality",
+      "chapters": [2, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18],
+      "relatedConcepts": ["arjuna", "karma_yoga", "bhakti", "vishvarupa", "three_modes"]
+    },
+    {
+      "id": "arjuna",
+      "label": "Arjuna — Warrior Disciple",
+      "chapters": [1, 2, 11, 18],
+      "relatedConcepts": ["krishna", "dharma", "kurukshetra"]
+    },
+    {
+      "id": "karma_yoga",
+      "label": "Karma Yoga — Selfless Action",
+      "chapters": [3, 5, 18],
+      "relatedConcepts": ["buddhi_yoga", "renunciation", "krishna"]
+    },
+    {
+      "id": "buddhi_yoga",
+      "label": "Buddhi Yoga — Intelligence in Action",
+      "chapters": [2, 10],
+      "relatedConcepts": ["karma_yoga", "atman"]
+    },
+    {
+      "id": "dhyana_yoga",
+      "label": "Dhyana Yoga — Meditation",
+      "chapters": [6],
+      "relatedConcepts": ["bhakti", "atman"]
+    },
+    {
+      "id": "bhakti",
+      "label": "Devotional Service (Bhakti)",
+      "chapters": [9, 12, 18],
+      "relatedConcepts": ["krishna", "dhyana_yoga"]
+    },
+    {
+      "id": "three_modes",
+      "label": "Three Modes of Material Nature",
+      "chapters": [14, 17, 18],
+      "relatedConcepts": ["atman", "krishna"]
+    },
+    {
+      "id": "atman",
+      "label": "Eternal Soul (Atman)",
+      "chapters": [2, 15],
+      "relatedConcepts": ["three_modes", "buddhi_yoga", "dhyana_yoga"]
+    },
+    {
+      "id": "dharma",
+      "label": "Dharma — Sacred Duty",
+      "chapters": [1, 2, 18],
+      "relatedConcepts": ["arjuna", "karma_yoga"]
+    },
+    {
+      "id": "renunciation",
+      "label": "Renunciation (Tyaga / Sannyasa)",
+      "chapters": [5, 18],
+      "relatedConcepts": ["karma_yoga"]
+    },
+    {
+      "id": "kurukshetra",
+      "label": "Battlefield of Kurukshetra",
+      "chapters": [1],
+      "relatedConcepts": ["arjuna"]
+    },
+    {
+      "id": "vishvarupa",
+      "label": "Universal Form (Vishvarupa)",
+      "chapters": [11],
+      "relatedConcepts": ["krishna", "arjuna"]
+    }
+  ]
+}

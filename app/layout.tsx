@@ -16,9 +16,30 @@ const playfair = Playfair_Display({
   subsets: ["latin"],
 });
 
+const siteTitle = "Bhagavad Gita - Precision in Wisdom";
+const siteDescription =
+  "Experience the profound teachings of the Bhagavad Gita.";
+
 export const metadata: Metadata = {
-  title: "Bhagavad Gita - Precision in Wisdom",
-  description: "Experience the profound teachings of the Bhagavad Gita.",
+  metadataBase: new URL("https://gita.rohituno.com"),
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    type: "website",
+    siteName: "Bhagavad Gita",
+    url: "https://gita.rohituno.com",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  icons: {
+    icon: [{ url: "/icon", type: "image/png" }],
+    apple: [{ url: "/icon", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({

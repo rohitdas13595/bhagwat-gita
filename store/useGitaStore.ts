@@ -6,14 +6,22 @@ export interface Bookmark {
   verseId: number;
 }
 
+export interface HistoryEntry extends Bookmark {
+  visitedAt: number;
+}
+
+const MAX_HISTORY = 50;
+
 interface GitaState {
   bookmarks: Bookmark[];
   progress: Bookmark | null;
+  history: HistoryEntry[];
   addBookmark: (chapterId: number, verseId: number) => void;
   removeBookmark: (chapterId: number, verseId: number) => void;
   isBookmarked: (chapterId: number, verseId: number) => boolean;
   setProgress: (chapterId: number, verseId: number) => void;
   clearProgress: () => void;
+  clearHistory: () => void;
   clearBookmarks: () => void;
 }
 
@@ -22,6 +30,7 @@ export const useGitaStore = create<GitaState>()(
     (set, get) => ({
       bookmarks: [],
       progress: null,
+      history: [],
       addBookmark: (chapterId, verseId) =>
         set((state) => ({
           bookmarks: [...state.bookmarks, { chapterId, verseId }],
@@ -38,8 +47,24 @@ export const useGitaStore = create<GitaState>()(
         );
       },
       setProgress: (chapterId, verseId) =>
-        set({ progress: { chapterId, verseId } }),
+        set((state) => {
+          const visitedAt = Date.now();
+          const withoutCurrent = state.history.filter(
+            (entry) =>
+              !(
+                entry.chapterId === chapterId && entry.verseId === verseId
+              ),
+          );
+          return {
+            progress: { chapterId, verseId },
+            history: [
+              { chapterId, verseId, visitedAt },
+              ...withoutCurrent,
+            ].slice(0, MAX_HISTORY),
+          };
+        }),
       clearProgress: () => set({ progress: null }),
+      clearHistory: () => set({ history: [] }),
       clearBookmarks: () => set({ bookmarks: [] }),
     }),
     {

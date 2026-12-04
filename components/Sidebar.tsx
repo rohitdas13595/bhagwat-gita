@@ -9,6 +9,7 @@ import {
   Search,
   Settings,
   Sparkles,
+  Network,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
 
@@ -17,6 +18,7 @@ const navItems = [
   { name: "Chapters", href: "/chapters", icon: BookOpen },
   { name: "Bookmarks", href: "/bookmarks", icon: Bookmark },
   { name: "Search", href: "/search", icon: Search },
+  { name: "Memory Graph", href: "/memory-graph", icon: Network },
 ];
 
 export function Sidebar() {

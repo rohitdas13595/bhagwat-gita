@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build:graph": "node scripts/build-gita-graph.mjs",
+    "build": "npm run build:graph && next build",
     "start": "next start",
     "lint": "eslint"
   },
@@ -16,6 +17,7 @@
     "next-themes": "^0.4.6",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "react-force-graph-2d": "^1.29.3",
     "tailwind-merge": "^3.5.0",
     "zustand": "^5.0.12"
   },
@@ -27,6 +29,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }
