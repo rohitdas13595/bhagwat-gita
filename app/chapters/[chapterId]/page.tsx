@@ -1,20 +1,46 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, PlayCircle } from "lucide-react";
 import chaptersData from "@/data/chapters.json";
 import versesData from "@/data/verse.json";
+import { absoluteUrl, buildMetadata, jsonLd, summarize } from "@/lib/seo";
+
+type ChapterPageProps = {
+  params: Promise<{ chapterId: string }>;
+};
+
+export async function generateMetadata({
+  params,
+}: ChapterPageProps): Promise<Metadata> {
+  const { chapterId } = await params;
+  const chapterNumber = parseInt(chapterId, 10);
+  const chapter = chaptersData.find((c) => c.chapter_number === chapterNumber);
+
+  if (!chapter) {
+    notFound();
+  }
+
+  const summary = chapter.chapter_summary.replace(/\s+/g, " ").trim();
+
+  return buildMetadata({
+    title: `Chapter ${chapter.chapter_number}: ${chapter.name_translation}`,
+    description: summarize(`${chapter.name_meaning}. ${summary}`, 300),
+    path: `/chapters/${chapter.chapter_number}`,
+    type: "article",
+  });
+}
 
 export default async function ChapterDetailsPage({
   params,
-}: {
-  params: Promise<{ chapterId: string }>;
-}) {
+}: ChapterPageProps) {
   const { chapterId } = await params;
   const chapterIdNum = parseInt(chapterId);
 
   const chapter = chaptersData.find((c) => c.chapter_number === chapterIdNum);
 
   if (!chapter) {
-    return <div className="text-black dark:text-white">Chapter not found</div>;
+    notFound();
   }
 
   const verses = versesData.filter((v) => v.chapter_number === chapterIdNum);
@@ -25,6 +51,24 @@ export default async function ChapterDetailsPage({
 
   return (
     <div className="flex flex-col gap-10 pb-24 animate-in fade-in duration-700">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@type": "Chapter",
+          "@id": absoluteUrl(`/chapters/${chapter.chapter_number}`) + "#chapter",
+          name: chapter.name_translation,
+          alternateName: chapter.name_meaning,
+          position: chapter.chapter_number,
+          description: chapter.chapter_summary.replace(/\s+/g, " ").trim(),
+          numberOfItems: chapter.verses_count,
+          isPartOf: {
+            "@type": "Book",
+            name: "Bhagavad Gita",
+            url: absoluteUrl("/"),
+          },
+        })}
+      />
       {/* Chapter Overview Header */}
       <div className="relative overflow-hidden rounded-2xl border border-zinc-200 dark:border-[#222] bg-white dark:bg-gradient-to-br dark:from-[#1b1229] dark:to-[#0A0A0A] p-10 md:p-14 mb-4 shadow-lg dark:shadow-none">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1518002171953-a080ee817e1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80')] opacity-5 bg-cover bg-center mix-blend-screen pointer-events-none" />

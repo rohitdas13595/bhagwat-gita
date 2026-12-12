@@ -5,6 +5,14 @@ import { Sidebar } from "@/components/Sidebar";
 import { TopBar } from "@/components/TopBar";
 import { MobileNav } from "@/components/MobileNav";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  SITE_NAME,
+  SITE_URL,
+  jsonLd,
+  siteJsonLd,
+} from "@/lib/seo";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -16,25 +24,45 @@ const playfair = Playfair_Display({
   subsets: ["latin"],
 });
 
-const siteTitle = "Bhagavad Gita - Precision in Wisdom";
-const siteDescription =
-  "Experience the profound teachings of the Bhagavad Gita.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gita.rohituno.com"),
-  title: siteTitle,
-  description: siteDescription,
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: DEFAULT_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  keywords: [
+    "Bhagavad Gita",
+    "Bhagwat Gita",
+    "Krishna",
+    "Arjuna",
+    "Hindu scripture",
+    "Sanskrit",
+    "yoga",
+    "karma yoga",
+    "bhakti yoga",
+    "jnana yoga",
+    "spirituality",
+    "verse commentary",
+  ],
+  // Canonical URLs are set per page (see `buildMetadata`) so that inner
+  // routes never inherit the homepage's canonical.
   openGraph: {
-    title: siteTitle,
-    description: siteDescription,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     type: "website",
-    siteName: "Bhagavad Gita",
-    url: "https://gita.rohituno.com",
+    siteName: SITE_NAME,
+    url: "/",
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: siteTitle,
-    description: siteDescription,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
   icons: {
     icon: [{ url: "/icon", type: "image/png" }],
@@ -54,6 +82,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={jsonLd(siteJsonLd)}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

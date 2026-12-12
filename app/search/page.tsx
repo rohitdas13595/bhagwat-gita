@@ -1,7 +1,22 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Search as SearchIcon, BookOpen, Quote } from "lucide-react";
 import chaptersData from "@/data/chapters.json";
 import versesData from "@/data/verse.json";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  ...buildMetadata({
+    title: "Search",
+    description:
+      "Search across all 18 chapters and 700 verses of the Bhagavad Gita by keyword, chapter name or verse reference.",
+    path: "/search",
+    index: false,
+  }),
+  // Result pages are generated per query — keep them out of the index while
+  // still letting crawlers follow the links they contain.
+  robots: { index: false, follow: true },
+};
 
 export default async function SearchPage({
   searchParams,

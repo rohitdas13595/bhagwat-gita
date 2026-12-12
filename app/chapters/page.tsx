@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
 import { ArrowRight, BookOpen, Eye, ListVideo } from "lucide-react";
 import Link from "next/link";
 import chaptersData from "@/data/chapters.json";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata({
+  title: "All 18 Chapters",
+  description:
+    "Read all 18 chapters of the Bhagavad Gita — from Arjuna Vishada Yoga to Moksha Sanyasa Yoga, with verse-by-verse translations, word meanings and commentary.",
+  path: "/chapters",
+});
 
 export default function ChaptersPage() {
   return (
